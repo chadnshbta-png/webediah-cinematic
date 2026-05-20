@@ -122,3 +122,33 @@
 [data-gsap] {
   will-change: transform, opacity, filter;
 }
+
+/* Restore cursor & pointer on touch devices */
+@media (hover: none) and (pointer: coarse) {
+  body { cursor: auto; }
+  * { cursor: auto !important; }
+}
+
+/* Safe area insets (notch phones) */
+.safe-px {
+  padding-left:  max(1rem, env(safe-area-inset-left));
+  padding-right: max(1rem, env(safe-area-inset-right));
+}
+
+/* Responsive section padding utility */
+.section-px {
+  padding-left:  clamp(1rem, 5vw, 4rem);
+  padding-right: clamp(1rem, 5vw, 4rem);
+}
+.section-py {
+  padding-top:    clamp(4rem, 8vw, 9rem);
+  padding-bottom: clamp(4rem, 8vw, 9rem);
+}
+
+/* Reduce motion for accessibility / low-power mode */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration:   0.01ms !important;
+    transition-duration:  0.01ms !important;
+  }
+}

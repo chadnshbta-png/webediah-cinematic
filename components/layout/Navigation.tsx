@@ -13,8 +13,8 @@ const NAV_LINKS = [
 ];
 
 export default function Navigation() {
-  const navRef     = useRef<HTMLElement>(null);
-  const [solid, setSolid]   = useState(false);
+  const navRef    = useRef<HTMLElement>(null);
+  const [solid, setSolid]           = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
@@ -23,15 +23,13 @@ export default function Navigation() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // Entrance animation
   useEffect(() => {
-    gsap.from(navRef.current, {
-      y: -60, opacity: 0, duration: 1, ease: 'power3.out', delay: 0.2,
-    });
+    gsap.from(navRef.current, { y: -60, opacity: 0, duration: 1, ease: 'power3.out', delay: 0.2 });
   }, []);
 
   const scrollTo = (href: string) => {
-    document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' });
+    setMobileOpen(false);
+    setTimeout(() => document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' }), 200);
   };
 
   return (
@@ -40,17 +38,18 @@ export default function Navigation() {
         ref={navRef}
         className={`fixed top-0 left-0 right-0 z-[900] flex items-center justify-between transition-all duration-500
           ${solid
-            ? 'px-16 py-3.5 bg-bg/80 backdrop-blur-2xl border-b border-white/[0.06]'
-            : 'px-16 py-5 bg-transparent border-b border-transparent'
+            ? 'px-4 sm:px-6 lg:px-12 py-3 bg-bg/85 backdrop-blur-2xl border-b border-white/[0.06]'
+            : 'px-4 sm:px-6 lg:px-12 py-4 sm:py-5 bg-transparent border-b border-transparent'
           }`}
       >
         {/* Logo */}
         <a
           href="#"
-          className="text-[20px] font-bold tracking-tight cursor-none"
+          onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+          className="text-[18px] sm:text-[20px] font-bold tracking-tight"
           style={{
-            background: 'linear-gradient(135deg, #F5F7FA 30%, #00D1FF)',
-            WebkitBackgroundClip: 'text',
+            background:          'linear-gradient(135deg, #F5F7FA 30%, #00D1FF)',
+            WebkitBackgroundClip:'text',
             WebkitTextFillColor: 'transparent',
           }}
         >
@@ -71,33 +70,40 @@ export default function Navigation() {
           ))}
         </ul>
 
-        {/* CTA */}
+        {/* Desktop CTA */}
         <button
           onClick={() => scrollTo('#contact')}
           className="hidden lg:block px-5 py-2.5 rounded-full text-[12px] font-semibold cursor-none text-white transition-all duration-300 hover:-translate-y-0.5"
-          style={{
-            background:  'linear-gradient(135deg, #7A5CFF, #00D1FF)',
-            boxShadow:   '0 0 24px rgba(0,209,255,0.2)',
-          }}
+          style={{ background: 'linear-gradient(135deg, #7A5CFF, #00D1FF)', boxShadow: '0 0 24px rgba(0,209,255,0.2)' }}
           onMouseEnter={(e) => ((e.currentTarget as HTMLButtonElement).style.boxShadow = '0 0 40px rgba(0,209,255,0.45)')}
           onMouseLeave={(e) => ((e.currentTarget as HTMLButtonElement).style.boxShadow = '0 0 24px rgba(0,209,255,0.2)')}
         >
           Get Started
         </button>
 
-        {/* Hamburger */}
-        <button
-          onClick={() => setMobileOpen(true)}
-          className="lg:hidden flex flex-col gap-[5px] cursor-none p-1"
-          aria-label="Open menu"
-        >
-          <span className="block w-5 h-[1.5px] bg-white" />
-          <span className="block w-5 h-[1.5px] bg-white" />
-          <span className="block w-3 h-[1.5px] bg-white" />
-        </button>
+        {/* Mobile CTA (compact) + Hamburger */}
+        <div className="lg:hidden flex items-center gap-3">
+          <button
+            onClick={() => scrollTo('#contact')}
+            className="text-[11px] font-semibold px-3.5 py-1.5 rounded-full text-white"
+            style={{ background: 'linear-gradient(135deg,#7A5CFF,#00D1FF)' }}
+          >
+            Get Started
+          </button>
+
+          <button
+            onClick={() => setMobileOpen(true)}
+            className="flex flex-col gap-[5px] p-2 -mr-1 rounded-lg transition-colors active:bg-white/5"
+            aria-label="Open navigation"
+          >
+            <span className="block w-[22px] h-[1.5px] bg-white rounded-full transition-all" />
+            <span className="block w-[22px] h-[1.5px] bg-white rounded-full transition-all" />
+            <span className="block w-[14px] h-[1.5px] bg-white/60 rounded-full transition-all" />
+          </button>
+        </div>
       </nav>
 
-      <MobileMenu open={mobileOpen} onClose={() => setMobileOpen(false)} />
+      <MobileMenu open={mobileOpen} onClose={() => setMobileOpen(false)} links={NAV_LINKS} onNav={scrollTo} />
     </>
   );
 }

@@ -7,6 +7,9 @@ export default function CustomCursor() {
   const ringRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    // Skip cursor on touch devices — they have no pointer
+    if (window.matchMedia('(hover: none) and (pointer: coarse)').matches) return;
+
     const dot  = dotRef.current!;
     const ring = ringRef.current!;
     let rx = window.innerWidth / 2;
@@ -54,7 +57,7 @@ export default function CustomCursor() {
 
   return (
     <>
-      {/* Neon dot */}
+      {/* Neon dot — hidden via CSS on touch devices */}
       <div
         ref={dotRef}
         className="fixed top-0 left-0 w-2.5 h-2.5 rounded-full bg-neon pointer-events-none z-[99999] mix-blend-screen -translate-x-1/2 -translate-y-1/2"
