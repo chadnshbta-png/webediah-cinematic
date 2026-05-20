@@ -1,0 +1,124 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-space-grotesk: 'Space Grotesk', sans-serif;
+    --font-inter: 'Inter', sans-serif;
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: auto; /* Lenis handles smooth scroll */
+  }
+
+  body {
+    background-color: #050505;
+    color: #F5F7FA;
+    font-family: var(--font-space-grotesk), system-ui, sans-serif;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  ::selection {
+    background: rgba(0, 209, 255, 0.2);
+    color: #F5F7FA;
+  }
+
+  ::-webkit-scrollbar {
+    width: 3px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #00D1FF, #7A5CFF);
+    border-radius: 2px;
+  }
+}
+
+@layer utilities {
+  .grad-text {
+    background: linear-gradient(135deg, #00D1FF 0%, #7A5CFF 55%, #6EF7FF 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .glass {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(16px);
+  }
+
+  .glass-dark {
+    background: rgba(11, 15, 23, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(20px);
+  }
+
+  .section-bg-transparent {
+    background: linear-gradient(
+      to bottom,
+      transparent,
+      rgba(5, 5, 5, 0.88) 8%,
+      rgba(5, 5, 5, 0.92) 92%,
+      transparent
+    );
+  }
+
+  .section-bg-dark {
+    background: linear-gradient(
+      to bottom,
+      transparent,
+      rgba(11, 15, 23, 0.9) 8%,
+      rgba(11, 15, 23, 0.93) 92%,
+      transparent
+    );
+  }
+
+  .neon-glow {
+    box-shadow: 0 0 20px rgba(0, 209, 255, 0.3), 0 0 40px rgba(0, 209, 255, 0.1);
+  }
+
+  .purple-glow {
+    box-shadow: 0 0 20px rgba(122, 92, 255, 0.3), 0 0 40px rgba(122, 92, 255, 0.1);
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* Animated rotating border for popular pricing card */
+@property --border-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.animated-border {
+  --border-angle: 0deg;
+  background:
+    linear-gradient(rgba(11, 15, 23, 0.85), rgba(11, 15, 23, 0.85)) padding-box,
+    conic-gradient(from var(--border-angle), #00D1FF, #7A5CFF, #6EF7FF, #00D1FF) border-box;
+  border: 1.5px solid transparent;
+  animation: border-spin 3s linear infinite;
+}
+
+@keyframes border-spin {
+  to {
+    --border-angle: 360deg;
+  }
+}
+
+/* GSAP will-change hints */
+[data-gsap] {
+  will-change: transform, opacity, filter;
+}
